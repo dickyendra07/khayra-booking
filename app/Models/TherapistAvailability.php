@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class TherapistAvailability extends Model
@@ -26,6 +28,29 @@ class TherapistAvailability extends Model
         'slot_duration_minutes' => 'integer',
         'capacity' => 'integer',
     ];
+
+    /**
+     * Aturan jadwal aktif yang berlaku pada tanggal tertentu (hari, periode berlaku), tanpa terapis
+     * yang punya cuti berstatus approved yang mencakup tanggal itu. Satu-satunya sumber kapasitas slot booking.
+     */
+    public function scopeBookableOn(Builder $query, string $date): Builder
+    {
+        $dayOfWeek = (int) Carbon::parse($date)->isoWeekday();
+
+        return $query->where('status', 'active')
+            ->where('day_of_week', $dayOfWeek)
+            ->where(function ($q) use ($date) {
+                $q->whereNull('valid_from')->orWhereDate('valid_from', '<=', $date);
+            })
+            ->where(function ($q) use ($date) {
+                $q->whereNull('valid_until')->orWhereDate('valid_until', '>=', $date);
+            })
+            ->whereNotIn('therapist_id', TherapistLeaveRequest::query()
+                ->select('therapist_id')
+                ->where('status', 'approved')
+                ->whereDate('start_date', '<=', $date)
+                ->whereDate('end_date', '>=', $date));
+    }
 
     public function therapist()
     {
