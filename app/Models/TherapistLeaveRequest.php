@@ -15,6 +15,7 @@ class TherapistLeaveRequest extends Model
         'status',
         'admin_note',
         'reviewed_at',
+        'reviewed_by',
     ];
 
     protected $casts = [

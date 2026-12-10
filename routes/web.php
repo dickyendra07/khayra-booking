@@ -349,17 +349,8 @@ Route::get('/booking', function (Request $request) {
         'in_treatment',
     ];
 
-    $availabilityRules = TherapistAvailability::where('status', 'active')
-        ->where('day_of_week', $dayOfWeek)
-        ->where(function ($query) use ($selectedDate) {
-            $query->whereNull('valid_from')
-                ->orWhereDate('valid_from', '<=', $selectedDate);
-        })
-        ->where(function ($query) use ($selectedDate) {
-            $query->whereNull('valid_until')
-                ->orWhereDate('valid_until', '>=', $selectedDate);
-        })
-        ->get();
+    // Cuti approved memblokir kapasitas terapis tsb pada tanggal cuti (lihat TherapistAvailability::scopeBookableOn).
+    $availabilityRules = TherapistAvailability::bookableOn($selectedDate)->get();
 
     $slotCapacity = [];
 
@@ -426,17 +417,8 @@ Route::post('/booking', function (Request $request) {
         'in_treatment',
     ];
 
-    $availabilityRules = TherapistAvailability::where('status', 'active')
-        ->where('day_of_week', $dayOfWeek)
-        ->where(function ($query) use ($selectedDate) {
-            $query->whereNull('valid_from')
-                ->orWhereDate('valid_from', '<=', $selectedDate);
-        })
-        ->where(function ($query) use ($selectedDate) {
-            $query->whereNull('valid_until')
-                ->orWhereDate('valid_until', '>=', $selectedDate);
-        })
-        ->get();
+    // Cuti approved memblokir kapasitas terapis tsb pada tanggal cuti (lihat TherapistAvailability::scopeBookableOn).
+    $availabilityRules = TherapistAvailability::bookableOn($selectedDate)->get();
 
     $capacity = 0;
 
@@ -3509,10 +3491,21 @@ Route::post('/owner/staff-leaves/{id}/review', function (Request $request, $id) 
     ]);
 
     $leave = TherapistLeaveRequest::findOrFail($id);
-    $leave->status = $data['status'];
-    $leave->admin_note = $data['admin_note'] ?? null;
-    $leave->reviewed_at = now();
-    $leave->save();
+
+    // Keputusan final: hanya request pending yang bisa diputuskan, dan update bersifat atomik
+    // supaya dua klik/dua tab tidak saling menimpa keputusan.
+    $updated = TherapistLeaveRequest::where('id', $leave->id)
+        ->where('status', 'pending')
+        ->update([
+            'status' => $data['status'],
+            'admin_note' => $data['admin_note'] ?? null,
+            'reviewed_at' => now(),
+            'reviewed_by' => (string) session('admin_email'),
+        ]);
+
+    if ($updated === 0) {
+        return redirect('/owner/staff-leaves')->with('error', 'Request cuti ini sudah diputuskan sebelumnya dan tidak dapat diubah.');
+    }
 
     return redirect('/owner/staff-leaves')->with('success', 'Request cuti berhasil diperbarui.');
 });
@@ -4351,7 +4344,7 @@ Route::get('/owner/dashboard', function (Request $request) {
         'paid_amount' => $validBillings->sum(fn ($billing) => $moneyPaid($billing)),
         'outstanding' => $validBillings->sum(fn ($billing) => $moneyOutstanding($billing)),
         'active_staff' => Therapist::where('status', 'active')->count(),
-        'pending_leave' => $leaveRequests->where('status', 'pending')->count(),
+        'pending_leave' => \App\Models\TherapistLeaveRequest::where('status', 'pending')->count(),
     ];
 
     $recentBillings = $billings

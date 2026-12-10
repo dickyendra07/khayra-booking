@@ -15,6 +15,7 @@
         .title { margin:0; font-size:40px; line-height:1.05; color:#22343a; font-weight:900; }
         .subtitle { margin:10px 0 0; color:#6b7280; font-size:14px; line-height:1.8; max-width:820px; }
         .alert { background:#dcfce7; color:#166534; border:1px solid #bbf7d0; border-radius:16px; padding:14px 16px; margin-bottom:18px; }
+        .alert-error { background:#fee2e2; color:#991b1b; border-color:#fecaca; }
         .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
         .stat { background:#fff; border:1px solid #ecefef; border-radius:22px; padding:20px; box-shadow:0 10px 26px rgba(15,23,42,.04); }
         .stat-label { font-size:11px; color:#7b8794; text-transform:uppercase; letter-spacing:.06em; font-weight:900; margin-bottom:10px; }
@@ -57,6 +58,10 @@
                 <div class="alert">{{ session('success') }}</div>
             @endif
 
+            @if(session('error'))
+                <div class="alert alert-error">{{ session('error') }}</div>
+            @endif
+
             <section class="stats">
                 <div class="stat"><div class="stat-label">Pending</div><div class="stat-value">{{ $pendingCount }}</div></div>
                 <div class="stat"><div class="stat-label">Approved</div><div class="stat-value">{{ $approvedCount }}</div></div>
@@ -76,6 +81,9 @@
                                         Reason: {{ $leave->reason ?: '-' }}
                                         @if($leave->admin_note)
                                             <br>Admin note: {{ $leave->admin_note }}
+                                        @endif
+                                        @if($leave->reviewed_at)
+                                            <br>Diputuskan {{ $leave->reviewed_at->format('Y-m-d H:i') }}@if($leave->reviewed_by) oleh {{ $leave->reviewed_by }}@endif
                                         @endif
                                     </div>
                                 </div>
