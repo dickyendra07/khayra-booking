@@ -294,7 +294,7 @@
                         <a href="/owner/finance?month={{ $month }}" class="kx-btn kx-btn--outline btn btn-soft">Owner Finance / Cashflow</a>
                         <a href="/owner/reports/monthly-clinic?month={{ $month }}" class="kx-btn kx-btn--outline btn btn-soft">Monthly Clinic Report</a>
                         <a href="/owner/reports/revenue" class="kx-btn kx-btn--outline btn btn-soft">Revenue Report</a>
-                        <a href="/admin/staff-leaves" class="kx-btn kx-btn--outline btn btn-soft">Staff Leave Approval</a>
+                        <a href="/owner/staff-leaves" class="kx-btn kx-btn--outline btn btn-soft">Staff Leave Approval</a>
                     </div>
                 </div>
 
@@ -400,7 +400,7 @@
                             <h2 class="section-title">Staff Leave Approval</h2>
                             <p class="section-subtitle">Request cuti/izin fisioterapis terbaru yang perlu dipantau manajemen.</p>
                         </div>
-                        <a href="/admin/staff-leaves" class="kx-btn kx-btn--outline btn btn-soft">Review All</a>
+                        <a href="/owner/staff-leaves" class="kx-btn kx-btn--outline btn btn-soft">Review All</a>
                     </div>
 
                     <div class="mini-list">

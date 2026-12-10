@@ -143,6 +143,9 @@ foreach ([
     'owner-dashboard' => 'dashboard',
     'owner-finance' => 'finance',
     'reports' => 'reports',
+    'therapists' => 'therapists',
+    'therapist-availabilities' => 'therapist-availabilities',
+    'staff-leaves' => 'staff-leaves',
 ] as $legacyPath => $ownerPath) {
     Route::get('/admin/' . $legacyPath . '/{rest?}', function (Request $request, $rest = null) use ($ownerPath) {
         $target = '/owner/' . $ownerPath . ($rest ? '/' . $rest : '');
@@ -2583,7 +2586,7 @@ Route::post('/admin/visits/{id}/medical-record', function (Request $request, $id
         ->with('success', 'Medical record berhasil disimpan!');
 });
 
-Route::get('/admin/therapists', function () {
+Route::get('/owner/therapists', function () {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2592,7 +2595,7 @@ Route::get('/admin/therapists', function () {
     return view('admin-therapists', compact('therapists'));
 });
 
-Route::get('/admin/therapists/create', function () {
+Route::get('/owner/therapists/create', function () {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2600,7 +2603,7 @@ Route::get('/admin/therapists/create', function () {
     return view('admin-therapist-create');
 });
 
-Route::post('/admin/therapists', function (Request $request) {
+Route::post('/owner/therapists', function (Request $request) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2623,10 +2626,10 @@ Route::post('/admin/therapists', function (Request $request) {
         'status' => $request->status ?: 'active',
     ]);
 
-    return redirect('/admin/therapists')->with('success', 'Therapist berhasil ditambahkan!');
+    return redirect('/owner/therapists')->with('success', 'Therapist berhasil ditambahkan!');
 });
 
-Route::get('/admin/therapists/{id}/edit', function ($id) {
+Route::get('/owner/therapists/{id}/edit', function ($id) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2635,7 +2638,7 @@ Route::get('/admin/therapists/{id}/edit', function ($id) {
     return view('admin-therapist-edit', compact('therapist'));
 });
 
-Route::post('/admin/therapists/{id}/update', function (Request $request, $id) {
+Route::post('/owner/therapists/{id}/update', function (Request $request, $id) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2663,10 +2666,10 @@ Route::post('/admin/therapists/{id}/update', function (Request $request, $id) {
 
     $therapist->save();
 
-    return redirect('/admin/therapists')->with('success', 'Data therapist berhasil diperbarui!');
+    return redirect('/owner/therapists')->with('success', 'Data therapist berhasil diperbarui!');
 });
 
-Route::post('/admin/therapists/{id}/status', function (Request $request, $id) {
+Route::post('/owner/therapists/{id}/status', function (Request $request, $id) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2679,10 +2682,10 @@ Route::post('/admin/therapists/{id}/status', function (Request $request, $id) {
     $therapist->status = $request->status;
     $therapist->save();
 
-    return redirect('/admin/therapists')->with('success', 'Status therapist berhasil diperbarui!');
+    return redirect('/owner/therapists')->with('success', 'Status therapist berhasil diperbarui!');
 });
 
-Route::get('/admin/therapist-availabilities', function (Request $request) {
+Route::get('/owner/therapist-availabilities', function (Request $request) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2746,7 +2749,7 @@ Route::get('/admin/therapist-availabilities', function (Request $request) {
     ));
 });
 
-Route::post('/admin/therapist-availabilities', function (Request $request) {
+Route::post('/owner/therapist-availabilities', function (Request $request) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2802,11 +2805,11 @@ Route::post('/admin/therapist-availabilities', function (Request $request) {
         }
     });
 
-    return redirect('/admin/therapist-availabilities?month=' . substr($request->valid_from, 0, 7))
+    return redirect('/owner/therapist-availabilities?month=' . substr($request->valid_from, 0, 7))
         ->with('success', 'Availability therapist berhasil ditambahkan untuk ' . $selectedDays->count() . ' hari.');
 });
 
-Route::post('/admin/therapist-availabilities/{id}/delete', function ($id) {
+Route::post('/owner/therapist-availabilities/{id}/delete', function ($id) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -2816,7 +2819,7 @@ Route::post('/admin/therapist-availabilities/{id}/delete', function ($id) {
 
     $availability->delete();
 
-    return redirect('/admin/therapist-availabilities?month=' . $redirectMonth)
+    return redirect('/owner/therapist-availabilities?month=' . $redirectMonth)
         ->with('success', 'Availability therapist berhasil dihapus.');
 });
 
@@ -3474,7 +3477,7 @@ Route::get('/therapist/visits/{id}/report/print', function ($id) {
 
 
 
-Route::get('/admin/staff-leaves', function () {
+Route::get('/owner/staff-leaves', function () {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -3495,7 +3498,7 @@ Route::get('/admin/staff-leaves', function () {
     ));
 });
 
-Route::post('/admin/staff-leaves/{id}/review', function (Request $request, $id) {
+Route::post('/owner/staff-leaves/{id}/review', function (Request $request, $id) {
     if (!session('admin_logged_in')) {
         return redirect('/admin/login');
     }
@@ -3511,7 +3514,7 @@ Route::post('/admin/staff-leaves/{id}/review', function (Request $request, $id) 
     $leave->reviewed_at = now();
     $leave->save();
 
-    return redirect('/admin/staff-leaves')->with('success', 'Request cuti berhasil diperbarui.');
+    return redirect('/owner/staff-leaves')->with('success', 'Request cuti berhasil diperbarui.');
 });
 
 Route::get('/therapist/leaves/create', function () {

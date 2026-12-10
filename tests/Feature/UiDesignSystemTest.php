@@ -41,8 +41,8 @@ function uiAdminPages($test): array
         '/owner/erm-dashboard', '/owner/dashboard', '/owner/finance', '/owner/reports', '/admin/bookings', '/admin/bookings/calendar',
         '/admin/bookings/create', "/admin/bookings/{$test->booking->id}", "/admin/bookings/{$test->booking->id}/edit", '/admin/patients', '/admin/patients/create',
         "/admin/patients/{$test->patient->id}", "/admin/patients/{$test->patient->id}/edit", "/admin/patients/{$test->patient->id}/informed-consent",
-        '/admin/visits', '/admin/visits/create', "/admin/visits/{$test->visit->id}/edit", '/admin/therapists', '/admin/therapists/create',
-        "/admin/therapists/{$test->therapist->id}/edit", '/admin/therapist-availabilities', '/admin/staff-leaves', '/admin/billings', '/admin/billings/create',
+        '/admin/visits', '/admin/visits/create', "/admin/visits/{$test->visit->id}/edit", '/owner/therapists', '/owner/therapists/create',
+        "/owner/therapists/{$test->therapist->id}/edit", '/owner/therapist-availabilities', '/owner/staff-leaves', '/admin/billings', '/admin/billings/create',
         "/admin/billings/{$test->billing->id}", '/admin/cashier', '/admin/promos', '/admin/promos/create', '/admin/services', '/admin/rooms',
         '/admin/registration-fees', '/admin/package-treatments', '/admin/consent-archive', '/admin/documents', '/admin/exercise-library',
         '/admin/referral-letters', '/admin/inventory', '/admin/inventory/create', '/admin/inventory/stock-movements',
@@ -186,7 +186,7 @@ it('form consent: petunjuk wali/perwakilan dan identitas fisioterapis tampil, fi
 });
 
 it('PIC mengikuti therapist_id masing-masing booking (bukan terapis lain) dan jadwal existing tidak berubah', function () {
-    $this->withSession(adminSession(['admin_email' => 'admin@uji.test']));
+    $this->withSession(ownerSession(['admin_email' => 'owner@uji.test']));
 
     $other = Therapist::create(['full_name' => 'Fisio Lain Uji', 'email' => 'lain@uji.test', 'password' => Hash::make('x-uji-pass'), 'status' => 'active']);
     $second = Booking::create([
@@ -199,7 +199,7 @@ it('PIC mengikuti therapist_id masing-masing booking (bukan terapis lain) dan ja
 
     \App\Models\TherapistAvailability::create(['therapist_id' => $other->id, 'day_of_week' => 2, 'start_time' => '09:00', 'end_time' => '15:00', 'slot_duration_minutes' => 60, 'capacity' => 1, 'status' => 'active']);
     $before = \App\Models\TherapistAvailability::count();
-    $this->get('/admin/therapist-availabilities')->assertOk()->assertSee('PIC Fisioterapis')->assertSee('Fisio Lain Uji')->assertSee('Jam kerja: 09:00 - 15:00');
+    $this->get('/owner/therapist-availabilities')->assertOk()->assertSee('PIC Fisioterapis')->assertSee('Fisio Lain Uji')->assertSee('Jam kerja: 09:00 - 15:00');
     expect(\App\Models\TherapistAvailability::count())->toBe($before)
         ->and($this->booking->fresh()->therapist_id)->toBe($this->therapist->id)
         ->and($second->fresh()->therapist_id)->toBe($other->id);

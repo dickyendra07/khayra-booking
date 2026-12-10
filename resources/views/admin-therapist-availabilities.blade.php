@@ -387,7 +387,7 @@
     <main class="main">
         <div class="container">
             <div class="top-actions">
-                <a href="/admin/therapists" class="kx-btn kx-btn--outline ghost-link">← Tim Fisioterapis</a>
+                <a href="/owner/therapists" class="kx-btn kx-btn--outline ghost-link">← Tim Fisioterapis</a>
                 <a href="/admin/bookings" class="kx-btn kx-btn--primary primary-link">Booking Scheduler</a>
             </div>
 
@@ -437,7 +437,7 @@
                     </p>
                 </div>
 
-                <form method="GET" action="/admin/therapist-availabilities" class="month-form">
+                <form method="GET" action="/owner/therapist-availabilities" class="month-form">
                     <div>
                         <label>Preview Month</label>
                         <input type="month" name="month" value="{{ $selectedMonth }}">
@@ -453,7 +453,7 @@
                         Buat jadwal therapist untuk periode tertentu. Cocok untuk jadwal yang berubah per bulan.
                     </p>
 
-                    <form method="POST" action="/admin/therapist-availabilities">
+                    <form method="POST" action="/owner/therapist-availabilities">
                         @csrf
 
                         <div class="form-grid">
@@ -612,7 +612,7 @@
 
                                 <div class="group-actions" style="margin-top:14px;">
                                     @foreach($group as $availability)
-                                        <form method="POST" action="/admin/therapist-availabilities/{{ $availability->id }}/delete" onsubmit="return confirm('Hapus availability {{ optional($availability->therapist)->full_name }} {{ $availability->day_name }}?')">
+                                        <form method="POST" action="/owner/therapist-availabilities/{{ $availability->id }}/delete" onsubmit="return confirm('Hapus availability {{ optional($availability->therapist)->full_name }} {{ $availability->day_name }}?')">
                                             @csrf
                                             <button type="submit" class="kx-btn kx-btn--danger kx-btn--sm delete-btn">Delete {{ substr($availability->day_name, 0, 3) }}</button>
                                         </form>
