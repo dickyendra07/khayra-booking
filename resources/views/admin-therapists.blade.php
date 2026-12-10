@@ -274,7 +274,7 @@
                     </p>
                 </div>
 
-                <a href="/admin/therapists/create" class="kx-btn kx-btn--primary primary-link">+ Tambah Staff</a>
+                <a href="/owner/therapists/create" class="kx-btn kx-btn--primary primary-link">+ Tambah Staff</a>
             </div>
 
             @php
@@ -353,9 +353,9 @@
                                     </td>
                                     <td>
                                         <div class="action-row">
-                                            <a href="/admin/therapists/{{ $therapist->id }}/edit" class="kx-btn kx-btn--outline kx-btn--sm action-btn btn-edit">Edit</a>
+                                            <a href="/owner/therapists/{{ $therapist->id }}/edit" class="kx-btn kx-btn--outline kx-btn--sm action-btn btn-edit">Edit</a>
 
-                                            <form method="POST" action="/admin/therapists/{{ $therapist->id }}/status" style="margin: 0;">
+                                            <form method="POST" action="/owner/therapists/{{ $therapist->id }}/status" style="margin: 0;">
                                                 @csrf
                                                 <input type="hidden" name="status" value="{{ $therapist->status === 'active' ? 'inactive' : 'active' }}">
                                                 <button type="submit" class="kx-btn kx-btn--danger kx-btn--sm action-btn {{ $therapist->status === 'active' ? 'btn-deactivate' : 'btn-activate' }}">

@@ -31,7 +31,7 @@ it('admin login: membuka booking, kalender, pasien, visit, billing, kasir, finan
         "/admin/bookings/{$booking->id}", "/admin/bookings/{$booking->id}/edit",
         '/admin/patients', "/admin/patients/{$this->patient->id}", '/admin/visits', '/admin/visits/create', "/admin/visits/{$visit->id}/edit",
         '/admin/billings', '/admin/cashier', '/owner/finance', '/owner/dashboard', '/owner/reports', '/owner/reports/revenue',
-        '/admin/therapists', '/admin/promos', '/admin/services', '/admin/inventory',
+        '/owner/therapists', '/admin/promos', '/admin/services', '/admin/inventory',
     ] as $url) {
         $this->get($url)->assertOk();
     }

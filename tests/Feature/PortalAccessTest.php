@@ -19,6 +19,10 @@ const OWNER_ONLY_GETS = [
     '/owner/reports/revenue',
     '/owner/reports/inventory',
     '/owner/reports/therapist-performance',
+    '/owner/therapists',
+    '/owner/therapists/create',
+    '/owner/therapist-availabilities',
+    '/owner/staff-leaves',
 ];
 
 const OWNER_ONLY_POSTS = [
@@ -26,6 +30,12 @@ const OWNER_ONLY_POSTS = [
     '/owner/finance/reopen',
     '/owner/finance/transactions',
     '/owner/finance/transactions/1/delete',
+    '/owner/therapists',
+    '/owner/therapists/1/update',
+    '/owner/therapists/1/status',
+    '/owner/therapist-availabilities',
+    '/owner/therapist-availabilities/1/delete',
+    '/owner/staff-leaves/1/review',
 ];
 
 function portalLogin($test, string $email, string $password)
@@ -39,7 +49,7 @@ it('mengalihkan tamu dari semua halaman owner dan admin ke login', function () {
     }
 });
 
-it('memblokir admin dari 4 area owner (GET)', function () {
+it('memblokir admin dari semua area owner (GET), termasuk Tim Fisioterapis, Jadwal Kerja, dan Cuti', function () {
     foreach (OWNER_ONLY_GETS as $url) {
         $this->withSession(adminSession())->get($url)->assertForbidden();
     }
@@ -58,6 +68,20 @@ it('mengarahkan URL lama ke URL owner dengan query dipertahankan', function () {
     $this->get('/admin/dashboard')->assertRedirect('/owner/erm-dashboard');
     $this->get('/admin/reports/revenue?x=1')->assertRedirect('/owner/reports/revenue?x=1');
     $this->get('/admin/owner-dashboard')->assertRedirect('/owner/dashboard');
+    $this->get('/admin/therapists')->assertRedirect('/owner/therapists');
+    $this->get('/admin/therapists/5/edit')->assertRedirect('/owner/therapists/5/edit');
+    $this->get('/admin/therapist-availabilities?month=2026-10')->assertRedirect('/owner/therapist-availabilities?month=2026-10');
+    $this->get('/admin/staff-leaves')->assertRedirect('/owner/staff-leaves');
+});
+
+it('memblokir admin dari form edit terapis di area owner', function () {
+    $this->withSession(adminSession())->get('/owner/therapists/1/edit')->assertForbidden();
+});
+
+it('menolak admin yang mengikuti URL lama Tim Fisioterapis/Jadwal/Cuti sampai ke halaman owner', function () {
+    foreach (['/admin/therapists', '/admin/therapist-availabilities', '/admin/staff-leaves'] as $url) {
+        $this->withSession(adminSession())->followingRedirects()->get($url)->assertForbidden();
+    }
 });
 
 it('tetap menolak admin yang mengikuti URL lama sampai ke halaman owner', function () {
@@ -89,11 +113,17 @@ it('menyembunyikan menu owner dari sidebar admin dan menampilkannya untuk owner'
         ->assertDontSee('Owner Finance / Cashflow')
         ->assertDontSee('Reporting Center')
         ->assertDontSee('Dashboard ERM')
+        ->assertDontSee('Tim Fisioterapis')
+        ->assertDontSee('Jadwal Kerja Fisio')
+        ->assertDontSee('Staff Leave / Cuti')
         ->assertSee('Logout Admin');
 
     $this->withSession(ownerSession())->get('/admin/bookings')
         ->assertSee('Owner Finance / Cashflow')
         ->assertSee('Reporting Center')
+        ->assertSee('Tim Fisioterapis')
+        ->assertSee('Jadwal Kerja Fisio')
+        ->assertSee('Staff Leave / Cuti')
         ->assertSee('Logout Owner');
 });
 

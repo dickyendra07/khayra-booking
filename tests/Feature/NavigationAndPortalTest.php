@@ -32,7 +32,7 @@ it('semua tautan navigasi sidebar admin tetap terbuka (tidak 404/500)', function
     expect($broken)->toBe([]);
 });
 
-it('semua tautan navigasi sidebar owner (termasuk 4 menu Overview) tetap terbuka (tidak 404/500)', function () {
+it('semua tautan navigasi sidebar owner (termasuk 7 menu Overview) tetap terbuka (tidak 404/500)', function () {
     $this->withSession(ownerSession());
 
     $html = $this->get('/owner/dashboard')->assertOk()->getContent();
@@ -40,7 +40,7 @@ it('semua tautan navigasi sidebar owner (termasuk 4 menu Overview) tetap terbuka
 
     $links = array_values(array_unique($matches[1]));
 
-    expect($links)->toContain('/owner/erm-dashboard', '/owner/dashboard', '/owner/finance', '/owner/reports');
+    expect($links)->toContain('/owner/erm-dashboard', '/owner/dashboard', '/owner/finance', '/owner/reports', '/owner/therapists', '/owner/therapist-availabilities', '/owner/staff-leaves');
 
     $broken = [];
 

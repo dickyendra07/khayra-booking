@@ -226,7 +226,7 @@
     <main class="main">
         <div class="container">
             <div class="topbar">
-                <a href="/admin/therapists" class="kx-btn kx-btn--outline ghost-link">← Kembali ke Physiotherapy Team</a>
+                <a href="/owner/therapists" class="kx-btn kx-btn--outline ghost-link">← Kembali ke Physiotherapy Team</a>
             </div>
 
             <section class="hero">
@@ -264,7 +264,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="/admin/therapists/{{ $therapist->id }}/update">
+                <form method="POST" action="/owner/therapists/{{ $therapist->id }}/update">
                     @csrf
 
                     <div class="form-grid">

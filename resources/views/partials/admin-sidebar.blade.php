@@ -21,6 +21,9 @@
                 ['key' => 'owner-dashboard', 'label' => 'Owner Dashboard', 'url' => '/owner/dashboard'],
                 ['key' => 'owner-finance', 'label' => 'Owner Finance / Cashflow', 'url' => '/owner/finance'],
                 ['key' => 'reports', 'label' => 'Reporting Center', 'url' => '/owner/reports'],
+                ['key' => 'therapists', 'label' => 'Tim Fisioterapis', 'url' => '/owner/therapists'],
+                ['key' => 'therapist-availabilities', 'label' => 'Jadwal Kerja Fisio', 'url' => '/owner/therapist-availabilities'],
+                ['key' => 'staff-leaves', 'label' => 'Staff Leave / Cuti', 'url' => '/owner/staff-leaves'],
             ],
         ],
         [
@@ -30,9 +33,6 @@
                 ['key' => 'bookings', 'label' => 'Booking / Appointment', 'url' => '/admin/bookings'],
                 ['key' => 'patients', 'label' => 'Biodata Pasien', 'url' => '/admin/patients'],
                 ['key' => 'visits', 'label' => 'Visit & Rekam Medis', 'url' => '/admin/visits'],
-                ['key' => 'therapists', 'label' => 'Tim Fisioterapis', 'url' => '/admin/therapists'],
-                ['key' => 'therapist-availabilities', 'label' => 'Jadwal Kerja Terapis', 'url' => '/admin/therapist-availabilities'],
-                ['key' => 'staff-leaves', 'label' => 'Staff Leave / Cuti', 'url' => '/admin/staff-leaves'],
             ],
         ],
         [

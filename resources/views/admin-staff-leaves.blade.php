@@ -83,7 +83,7 @@
                             </div>
 
                             @if($leave->status === 'pending')
-                                <form method="POST" action="/admin/staff-leaves/{{ $leave->id }}/review" class="review-form">
+                                <form method="POST" action="/owner/staff-leaves/{{ $leave->id }}/review" class="review-form">
                                     @csrf
                                     <textarea name="admin_note" rows="2" placeholder="Catatan admin opsional"></textarea>
                                     <button type="submit" name="status" value="approved" class="kx-btn kx-btn--primary kx-btn--sm approve">Approve</button>
